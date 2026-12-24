@@ -1,7 +1,8 @@
 """Hugging Face model adapter: lazy, CPU-friendly and replaceable."""
+import re
 from threading import Lock
 
-from .errors import ValidationError, ModelError
+from .errors import ModelError, ValidationError
 from .service import CATEGORIES
 
 SENTIMENT_MODEL = "lxyuan/distilbert-base-multilingual-cased-sentiments-student"
@@ -72,6 +73,8 @@ class HuggingFaceModels:
         configured_prefix = getattr(pipe, "prefix", "") or ""
         model_input = text if configured_prefix.strip() else "summarize: " + text
         self._check_tokens(pipe, configured_prefix + model_input)
-        target = min(90, max(12, len(text.split()) // 2 + 8))
-        return pipe(model_input, max_new_tokens=target, min_new_tokens=3,
-                    do_sample=False, num_beams=2, truncation=False)[0]["summary_text"]
+        target = min(110, max(35, len(text.split()) + 15))
+        summary = pipe(model_input, max_length=target, min_length=5,
+                       do_sample=False, num_beams=3, no_repeat_ngram_size=3,
+                       truncation=False)[0]["summary_text"]
+        return re.sub(r"\s+([,.!?;:])", r"\1", summary).strip()

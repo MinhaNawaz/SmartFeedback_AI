@@ -1,0 +1,218 @@
+[
+  {
+    "input": "The lecturer is an excellent teacher and explains every topic clearly. I really enjoyed the discussions and the helpful examples. The course materials were well organized and easy to follow.",
+    "elapsed_seconds": 12.31,
+    "sentiment": "Positive",
+    "sentiment_scores": [
+      [
+        "Positive",
+        0.9753277897834778
+      ],
+      [
+        "Neutral",
+        0.020786980167031288
+      ],
+      [
+        "Negative",
+        0.003885202342644334
+      ]
+    ],
+    "category": "Teaching quality",
+    "category_scores": [
+      [
+        "Teaching quality",
+        0.843191921710968
+      ],
+      [
+        "Course content",
+        0.11853676289319992
+      ],
+      [
+        "Assessment and grading",
+        0.029679298400878906
+      ],
+      [
+        "Other feedback",
+        0.003474778961390257
+      ],
+      [
+        "Administration and student support",
+        0.0033794355113059282
+      ],
+      [
+        "Campus facilities",
+        0.0011131576029583812
+      ],
+      [
+        "Laboratory and IT facilities",
+        0.0006245428812690079
+      ]
+    ],
+    "summary": "The lecturer is an excellent teacher and explains every topic clearly. I really enjoyed the discussions and the helpful examples.",
+    "word_count": 30,
+    "summary_word_count": 20,
+    "mixed_evidence": false
+  },
+  {
+    "input": "I really love the lecturer's explanations and enjoy every lesson. I hate the outdated laboratory computers and unreliable internet. The computers frequently freeze during programming exercises.",
+    "elapsed_seconds": 2.07,
+    "sentiment": "Mixed",
+    "sentiment_scores": [
+      [
+        "Positive",
+        0.5756610631942749
+      ],
+      [
+        "Negative",
+        0.37784019112586975
+      ],
+      [
+        "Neutral",
+        0.046498749405145645
+      ]
+    ],
+    "category": "Laboratory and IT facilities",
+    "category_scores": [
+      [
+        "Laboratory and IT facilities",
+        0.5388426184654236
+      ],
+      [
+        "Course content",
+        0.21755465865135193
+      ],
+      [
+        "Teaching quality",
+        0.1744057536125183
+      ],
+      [
+        "Campus facilities",
+        0.04014350473880768
+      ],
+      [
+        "Assessment and grading",
+        0.019414573907852173
+      ],
+      [
+        "Other feedback",
+        0.006961290258914232
+      ],
+      [
+        "Administration and student support",
+        0.002677652519196272
+      ]
+    ],
+    "summary": "I hate the outdated laboratory computers and unreliable internet. The computers frequently freeze during programming exercises.",
+    "word_count": 26,
+    "summary_word_count": 16,
+    "mixed_evidence": true
+  },
+  {
+    "input": "I am very disappointed with how the laboratory was managed. The computers are terrible and the internet never works. These problems prevented me from completing the programming exercises on time.",
+    "elapsed_seconds": 2.35,
+    "sentiment": "Negative",
+    "sentiment_scores": [
+      [
+        "Negative",
+        0.9576399326324463
+      ],
+      [
+        "Neutral",
+        0.032437268644571304
+      ],
+      [
+        "Positive",
+        0.0099228136241436
+      ]
+    ],
+    "category": "Laboratory and IT facilities",
+    "category_scores": [
+      [
+        "Laboratory and IT facilities",
+        0.8814222812652588
+      ],
+      [
+        "Campus facilities",
+        0.09230334311723709
+      ],
+      [
+        "Teaching quality",
+        0.01861073262989521
+      ],
+      [
+        "Other feedback",
+        0.004833363927900791
+      ],
+      [
+        "Course content",
+        0.0011832363670691848
+      ],
+      [
+        "Administration and student support",
+        0.0009592107962816954
+      ],
+      [
+        "Assessment and grading",
+        0.0006878983112983406
+      ]
+    ],
+    "summary": "I am very disappointed with how the laboratory was managed. The computers are terrible and the internet never works.",
+    "word_count": 30,
+    "summary_word_count": 19,
+    "mixed_evidence": false
+  },
+  {
+    "input": "The examination instructions were unclear and the marking criteria were not explained. I would appreciate more detailed feedback on my assignments.",
+    "elapsed_seconds": 1.62,
+    "sentiment": "Neutral",
+    "sentiment_scores": [
+      [
+        "Neutral",
+        0.5251792669296265
+      ],
+      [
+        "Negative",
+        0.318586528301239
+      ],
+      [
+        "Positive",
+        0.15623416006565094
+      ]
+    ],
+    "category": "Assessment and grading",
+    "category_scores": [
+      [
+        "Assessment and grading",
+        0.6664771437644958
+      ],
+      [
+        "Course content",
+        0.16871662437915802
+      ],
+      [
+        "Other feedback",
+        0.04831383377313614
+      ],
+      [
+        "Teaching quality",
+        0.04641517251729965
+      ],
+      [
+        "Administration and student support",
+        0.04262033477425575
+      ],
+      [
+        "Laboratory and IT facilities",
+        0.01494072750210762
+      ],
+      [
+        "Campus facilities",
+        0.012516161426901817
+      ]
+    ],
+    "summary": "I would appreciate more detailed feedback on my assignments.",
+    "word_count": 21,
+    "summary_word_count": 9,
+    "mixed_evidence": false
+  }
+]

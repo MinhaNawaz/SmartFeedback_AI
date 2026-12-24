@@ -1,10 +1,10 @@
 """Business logic independent of UI, Transformers and network access."""
-from dataclasses import dataclass
-from collections.abc import Mapping
-from typing import Protocol
 import logging
 import math
 import re
+from collections.abc import Mapping
+from dataclasses import dataclass
+from typing import Protocol
 
 from .errors import FeedbackError, ModelError
 from .validation import LanguageDetector, detect_language, validate_feedback
@@ -71,6 +71,12 @@ class FeedbackAnalyzer:
         self._models = models
         self._detector = detector
 
+    def _checked_summary(self, text: str) -> str:
+        result = self._models.summarize(text)
+        if not isinstance(result, str) or not result.strip():
+            raise ModelError("The AI returned an empty summary. Please try again.")
+        return result.strip()
+
     def analyze(self, raw: object) -> AnalysisResult:
         """Validate raw input and return a complete analysis or a FeedbackError.
 
@@ -84,23 +90,23 @@ class FeedbackAnalyzer:
             # Limit additional model calls for predictable CPU use.
             sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text)
                          if len(s.split()) >= 4][:6]
-            mixed = False
+            evidence: dict[str, list[str]] = {"Positive": [], "Negative": []}
             if len(sentences) > 1:
-                labels = set()
                 for sentence in sentences:
                     scores = checked_scores(self._models.sentiment(sentence), SENTIMENTS)
                     label, score = scores[0]
-                    if score >= MIXED_THRESHOLD:
-                        labels.add(label)
-                    if {"Positive", "Negative"} <= labels:
-                        mixed = True
-                        break
+                    if score >= MIXED_THRESHOLD and label in evidence:
+                        evidence[label].append(sentence)
+            mixed = bool(evidence["Positive"] and evidence["Negative"])
             stage = "category"
             category = checked_scores(self._models.category(text), CATEGORIES)
             stage = "summary"
-            summary = self._models.summarize(text)
-            if not isinstance(summary, str) or not summary.strip():
-                raise ModelError("The AI returned an empty summary. Please try again.")
+            if mixed:
+                positive = self._checked_summary(" ".join(evidence["Positive"]))
+                negative = self._checked_summary(" ".join(evidence["Negative"]))
+                summary = f"Positive feedback: {positive}\nConcern: {negative}"
+            else:
+                summary = self._checked_summary(text)
             return AnalysisResult(
                 sentiment="Mixed" if mixed else sentiment[0][0],
                 sentiment_scores=sentiment,

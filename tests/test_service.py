@@ -1,11 +1,12 @@
 """Logic tests: deterministic mock models, no network or model downloads."""
 from dataclasses import FrozenInstanceError
 from unittest.mock import Mock
+
 import pytest
 
 from smartfeedback.errors import ModelError, ValidationError
+from smartfeedback.presentation import EMPTY_RESULT, analyze_for_ui, reset_fields
 from smartfeedback.service import CATEGORIES, SENTIMENTS, FeedbackAnalyzer, checked_scores
-from smartfeedback.presentation import analyze_for_ui, EMPTY_RESULT, reset_fields
 
 TEXT = "The instructor explains the subject clearly."
 POS = {"Positive": .91, "Neutral": .06, "Negative": .03}
@@ -52,6 +53,9 @@ def test_mixed_sentence_evidence(engine, models):
     assert result.sentiment == "Mixed"
     assert result.mixed_evidence
     assert dict(result.sentiment_scores) == NEUTRAL
+    assert result.summary.startswith("Positive feedback:")
+    assert "\nConcern:" in result.summary
+    assert models.summarize.call_count == 2
 
 
 def test_no_mixed_for_low_scores(engine, models):

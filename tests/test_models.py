@@ -1,10 +1,11 @@
 """Adapter tests use mock pipelines to verify call contracts."""
 from types import SimpleNamespace
 from unittest.mock import Mock
+
 import pytest
 
 from smartfeedback.errors import ValidationError
-from smartfeedback.models import HuggingFaceModels, SENTIMENT_MODEL, REVISIONS, MAX_TOKENS
+from smartfeedback.models import MAX_TOKENS, REVISIONS, SENTIMENT_MODEL, HuggingFaceModels
 from smartfeedback.service import CATEGORIES
 
 

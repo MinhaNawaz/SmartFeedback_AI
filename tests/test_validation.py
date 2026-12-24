@@ -1,5 +1,6 @@
 """Input-contract tests including the real language detector."""
 import pytest
+
 from smartfeedback.errors import ModelError, ValidationError
 from smartfeedback.validation import MAX_CHARS, validate_feedback
 

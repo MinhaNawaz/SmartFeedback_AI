@@ -1,16 +1,19 @@
 """Gradio entry point for the SmartFeedback AI Space."""
 import os
+
+import gradio as gr
+
+from smartfeedback.models import HuggingFaceModels
+from smartfeedback.presentation import analyze_for_ui, reset_fields
+from smartfeedback.service import FeedbackAnalyzer
+
 os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
-import gradio as gr  # noqa: E402
-from smartfeedback.models import HuggingFaceModels  # noqa: E402
-from smartfeedback.presentation import analyze_for_ui, reset_fields  # noqa: E402
-from smartfeedback.service import FeedbackAnalyzer  # noqa: E402
-
 EXAMPLES = [
-    ["The lecturer explains every topic clearly. The examples and laboratory exercises helped me understand the course. I really enjoyed the lessons."],
-    ["The lecturer explains concepts clearly and the classes are engaging. The laboratory computers are very slow and the internet connection is unreliable."],
+    ["The lecturer is an excellent teacher and explains every topic clearly. I really enjoyed the discussions and the helpful examples. The course materials were well organized and easy to follow."],
+    ["I really love the lecturer's explanations and enjoy every lesson. I hate the outdated laboratory computers and unreliable internet. The computers frequently freeze during programming exercises."],
+    ["I am very disappointed with how the laboratory was managed. The computers are terrible and the internet never works. These problems prevented me from completing the programming exercises on time."],
     ["The examination instructions were unclear and the marking criteria were not explained. I would appreciate more detailed feedback on my assignments."],
 ]
 CSS = """
@@ -31,7 +34,7 @@ def build_app(service=analyzer):
     with gr.Blocks(title="SmartFeedback AI", theme=gr.themes.Soft(
         primary_hue="teal", secondary_hue="slate"), css=CSS,
         analytics_enabled=False) as demo:
-        gr.HTML('<div id="sf-header"><p class="eyebrow">STUDENT FEEDBACK ANALYSIS</p>'
+        gr.HTML('<div id="sf-header">'
                 '<h1>SmartFeedback AI</h1><p>Turn anonymous student comments into interpretable insights.</p></div>')
         with gr.Row(equal_height=False):
             with gr.Column(scale=5):
@@ -58,7 +61,7 @@ def build_app(service=analyzer):
                 gr.Markdown("Scores are model estimates, not verified accuracy. A mixed label uses sentence-level evidence. "
                     "Summaries may omit or misstate details. Always review the original comment.")
         gr.Markdown("**Models:** multilingual DistilBERT · DeBERTa zero-shot classifier · T5-small summarizer. "
-                    "The first request may be slow while models download.")
+                    "The first request may be slow while models download. Mixed summaries select high-confidence sentence evidence.")
         outputs = [status, sentiment, sentiment_scores, category, category_scores, summary, counts]
         analyze.click(lambda raw: analyze_for_ui(service, raw), feedback, outputs,
                       api_name="analyze", concurrency_limit=1)
