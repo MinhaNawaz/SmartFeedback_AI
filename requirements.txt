@@ -1,0 +1,7 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+gradio==5.49.1
+transformers==4.51.3
+torch==2.8.0+cpu; platform_system == "Linux" or platform_system == "Windows"
+torch==2.8.0; platform_system == "Darwin"
+sentencepiece==0.2.0
+langdetect==1.0.9
