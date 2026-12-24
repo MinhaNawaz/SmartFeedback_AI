@@ -1,0 +1,60 @@
+{
+  "description": "Local Gradio HTTP API integration, real model weights",
+  "valid_input": "I really love the lecturer's explanations and enjoy every lesson. I hate the outdated laboratory computers and unreliable internet. The computers frequently freeze during programming exercises.",
+  "valid_outputs": [
+    "Analysis completed. Review the AI predictions before acting on them.",
+    "Mixed \u2014 positive and negative sentences detected",
+    {
+      "label": "Positive",
+      "confidences": [
+        {
+          "label": "Positive",
+          "confidence": 0.5756610631942749
+        },
+        {
+          "label": "Negative",
+          "confidence": 0.37784019112586975
+        },
+        {
+          "label": "Neutral",
+          "confidence": 0.046498749405145645
+        }
+      ]
+    },
+    "Laboratory and IT facilities",
+    {
+      "label": "Laboratory and IT facilities",
+      "confidences": [
+        {
+          "label": "Laboratory and IT facilities",
+          "confidence": 0.5388426184654236
+        },
+        {
+          "label": "Course content",
+          "confidence": 0.21755465865135193
+        },
+        {
+          "label": "Teaching quality",
+          "confidence": 0.1744057536125183
+        },
+        {
+          "label": "Campus facilities",
+          "confidence": 0.04014350473880768
+        }
+      ]
+    },
+    "Positive feedback: I really love the lecturer's explanations and enjoy every lesson.\nConcern: I hate the outdated laboratory computers and unreliable internet.",
+    "Original: 26 words  |  Summary: 22 words"
+  ],
+  "invalid_input": "",
+  "invalid_outputs": [
+    "Unable to analyze: Please enter student feedback.",
+    "",
+    {},
+    "",
+    {},
+    "",
+    ""
+  ],
+  "result": "PASS: real model output, mixed summary and blank-input handling through Gradio API"
+}

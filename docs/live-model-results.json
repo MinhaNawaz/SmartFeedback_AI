@@ -1,7 +1,7 @@
 [
   {
     "input": "The lecturer is an excellent teacher and explains every topic clearly. I really enjoyed the discussions and the helpful examples. The course materials were well organized and easy to follow.",
-    "elapsed_seconds": 12.31,
+    "elapsed_seconds": 10.79,
     "sentiment": "Positive",
     "sentiment_scores": [
       [
@@ -55,7 +55,7 @@
   },
   {
     "input": "I really love the lecturer's explanations and enjoy every lesson. I hate the outdated laboratory computers and unreliable internet. The computers frequently freeze during programming exercises.",
-    "elapsed_seconds": 2.07,
+    "elapsed_seconds": 2.26,
     "sentiment": "Mixed",
     "sentiment_scores": [
       [
@@ -102,14 +102,14 @@
         0.002677652519196272
       ]
     ],
-    "summary": "I hate the outdated laboratory computers and unreliable internet. The computers frequently freeze during programming exercises.",
+    "summary": "Positive feedback: I really love the lecturer's explanations and enjoy every lesson.\nConcern: I hate the outdated laboratory computers and unreliable internet.",
     "word_count": 26,
-    "summary_word_count": 16,
+    "summary_word_count": 22,
     "mixed_evidence": true
   },
   {
     "input": "I am very disappointed with how the laboratory was managed. The computers are terrible and the internet never works. These problems prevented me from completing the programming exercises on time.",
-    "elapsed_seconds": 2.35,
+    "elapsed_seconds": 2.03,
     "sentiment": "Negative",
     "sentiment_scores": [
       [
@@ -163,7 +163,7 @@
   },
   {
     "input": "The examination instructions were unclear and the marking criteria were not explained. I would appreciate more detailed feedback on my assignments.",
-    "elapsed_seconds": 1.62,
+    "elapsed_seconds": 1.64,
     "sentiment": "Neutral",
     "sentiment_scores": [
       [

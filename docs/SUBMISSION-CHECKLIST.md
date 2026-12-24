@@ -1,0 +1,14 @@
+# Submission checklist — 29 December 2026
+- [x] Option B project source created and structured into modules.
+- [x] 3 pretrained Hugging Face techniques implemented.
+- [x] 50 local unit tests pass.
+- [x] Lint passes.
+- [x] Local Git development commits created.
+- [x] Local real-model examples and Gradio HTTP API checks passed.
+- [ ] Student reviews code and makes independent contribution(s).
+- [ ] Student reproduces tests locally and records own result/commit.
+- [ ] Publish GitHub repository, verify Actions status.
+- [ ] Deploy Hugging Face Space, verify app, take hosted screenshots.
+- [ ] Replace repository/Space URL placeholders in report and slides.
+- [ ] Complete AI-assistance log with student verification and contributions.
+- [ ] Complete the draft report and presentation using real deployment screenshots and links; practice viva.
