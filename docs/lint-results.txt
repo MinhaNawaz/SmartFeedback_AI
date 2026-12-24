@@ -1,0 +1,227 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> app.py:2:1
+  |
+1 | """Gradio entry point for the SmartFeedback AI Space."""
+2 | import os
+  | ^^^^^^^^^
+3 | os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")
+4 | os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+  |
+help: Organize imports
+  |
+2 | import os
+3 +
+4 | os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> app.py:6:1
+   |
+ 4 |   os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+ 5 |
+ 6 | / import gradio as gr  # noqa: E402
+ 7 | | from smartfeedback.models import HuggingFaceModels  # noqa: E402
+ 8 | | from smartfeedback.presentation import analyze_for_ui, reset_fields  # noqa: E402
+ 9 | | from smartfeedback.service import FeedbackAnalyzer  # noqa: E402
+   | |__________________________________________________^
+10 |
+11 |   EXAMPLES = [
+   |
+help: Organize imports
+  |
+6 | import gradio as gr  # noqa: E402
+7 +
+8 | from smartfeedback.models import HuggingFaceModels  # noqa: E402
+  |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+ --> app.py:6:22
+  |
+4 | os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+5 |
+6 | import gradio as gr  # noqa: E402
+  |                      ^^^^^^^^^^^^
+7 | from smartfeedback.models import HuggingFaceModels  # noqa: E402
+8 | from smartfeedback.presentation import analyze_for_ui, reset_fields  # noqa: E402
+  |
+help: Remove unused `noqa` directive
+  |
+5 |
+  - import gradio as gr  # noqa: E402
+6 + import gradio as gr
+7 | from smartfeedback.models import HuggingFaceModels  # noqa: E402
+  |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+ --> app.py:7:53
+  |
+6 | import gradio as gr  # noqa: E402
+7 | from smartfeedback.models import HuggingFaceModels  # noqa: E402
+  |                                                     ^^^^^^^^^^^^
+8 | from smartfeedback.presentation import analyze_for_ui, reset_fields  # noqa: E402
+9 | from smartfeedback.service import FeedbackAnalyzer  # noqa: E402
+  |
+help: Remove unused `noqa` directive
+  |
+6 | import gradio as gr  # noqa: E402
+  - from smartfeedback.models import HuggingFaceModels  # noqa: E402
+7 + from smartfeedback.models import HuggingFaceModels
+8 | from smartfeedback.presentation import analyze_for_ui, reset_fields  # noqa: E402
+  |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+ --> app.py:8:70
+  |
+6 | import gradio as gr  # noqa: E402
+7 | from smartfeedback.models import HuggingFaceModels  # noqa: E402
+8 | from smartfeedback.presentation import analyze_for_ui, reset_fields  # noqa: E402
+  |                                                                      ^^^^^^^^^^^^
+9 | from smartfeedback.service import FeedbackAnalyzer  # noqa: E402
+  |
+help: Remove unused `noqa` directive
+  |
+7 | from smartfeedback.models import HuggingFaceModels  # noqa: E402
+  - from smartfeedback.presentation import analyze_for_ui, reset_fields  # noqa: E402
+8 + from smartfeedback.presentation import analyze_for_ui, reset_fields
+9 | from smartfeedback.service import FeedbackAnalyzer  # noqa: E402
+  |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> app.py:9:53
+   |
+ 7 | from smartfeedback.models import HuggingFaceModels  # noqa: E402
+ 8 | from smartfeedback.presentation import analyze_for_ui, reset_fields  # noqa: E402
+ 9 | from smartfeedback.service import FeedbackAnalyzer  # noqa: E402
+   |                                                     ^^^^^^^^^^^^
+10 |
+11 | EXAMPLES = [
+   |
+help: Remove unused `noqa` directive
+   |
+8  | from smartfeedback.presentation import analyze_for_ui, reset_fields  # noqa: E402
+   - from smartfeedback.service import FeedbackAnalyzer  # noqa: E402
+9  + from smartfeedback.service import FeedbackAnalyzer
+10 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> smartfeedback/models.py:2:1
+  |
+1 |   """Hugging Face model adapter: lazy, CPU-friendly and replaceable."""
+2 | / from threading import Lock
+3 | |
+4 | | from .errors import ValidationError, ModelError
+5 | | from .service import CATEGORIES
+  | |_______________________________^
+6 |
+7 |   SENTIMENT_MODEL = "lxyuan/distilbert-base-multilingual-cased-sentiments-student"
+  |
+help: Organize imports
+  |
+3 |
+  - from .errors import ValidationError, ModelError
+4 + from .errors import ModelError, ValidationError
+5 | from .service import CATEGORIES
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> smartfeedback/service.py:2:1
+   |
+ 1 |   """Business logic independent of UI, Transformers and network access."""
+ 2 | / from dataclasses import dataclass
+ 3 | | from collections.abc import Mapping
+ 4 | | from typing import Protocol
+ 5 | | import logging
+ 6 | | import math
+ 7 | | import re
+ 8 | |
+ 9 | | from .errors import FeedbackError, ModelError
+10 | | from .validation import LanguageDetector, detect_language, validate_feedback
+   | |____________________________________________________________________________^
+11 |
+12 |   logger = logging.getLogger(__name__)
+   |
+help: Organize imports
+  |
+1 | """Business logic independent of UI, Transformers and network access."""
+  - from dataclasses import dataclass
+  - from collections.abc import Mapping
+  - from typing import Protocol
+2 | import logging
+3 | import math
+4 | import re
+5 + from collections.abc import Mapping
+6 + from dataclasses import dataclass
+7 + from typing import Protocol
+8 |
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> tests/test_models.py:2:1
+  |
+1 |   """Adapter tests use mock pipelines to verify call contracts."""
+2 | / from types import SimpleNamespace
+3 | | from unittest.mock import Mock
+4 | | import pytest
+5 | |
+6 | | from smartfeedback.errors import ValidationError
+7 | | from smartfeedback.models import HuggingFaceModels, SENTIMENT_MODEL, REVISIONS, MAX_TOKENS
+8 | | from smartfeedback.service import CATEGORIES
+  | |____________________________________________^
+help: Organize imports
+  |
+3 | from unittest.mock import Mock
+4 +
+5 | import pytest
+6 |
+7 | from smartfeedback.errors import ValidationError
+  - from smartfeedback.models import HuggingFaceModels, SENTIMENT_MODEL, REVISIONS, MAX_TOKENS
+8 + from smartfeedback.models import MAX_TOKENS, REVISIONS, SENTIMENT_MODEL, HuggingFaceModels
+9 | from smartfeedback.service import CATEGORIES
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_service.py:2:1
+   |
+ 1 |   """Logic tests: deterministic mock models, no network or model downloads."""
+ 2 | / from dataclasses import FrozenInstanceError
+ 3 | | from unittest.mock import Mock
+ 4 | | import pytest
+ 5 | |
+ 6 | | from smartfeedback.errors import ModelError, ValidationError
+ 7 | | from smartfeedback.service import CATEGORIES, SENTIMENTS, FeedbackAnalyzer, checked_scores
+ 8 | | from smartfeedback.presentation import analyze_for_ui, EMPTY_RESULT, reset_fields
+   | |_________________________________________________________________________________^
+ 9 |
+10 |   TEXT = "The instructor explains the subject clearly."
+   |
+help: Organize imports
+   |
+3  | from unittest.mock import Mock
+4  +
+5  | import pytest
+6  |
+7  | from smartfeedback.errors import ModelError, ValidationError
+8  + from smartfeedback.presentation import EMPTY_RESULT, analyze_for_ui, reset_fields
+9  | from smartfeedback.service import CATEGORIES, SENTIMENTS, FeedbackAnalyzer, checked_scores
+   - from smartfeedback.presentation import analyze_for_ui, EMPTY_RESULT, reset_fields
+10 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> tests/test_validation.py:2:1
+  |
+1 |   """Input-contract tests including the real language detector."""
+2 | / import pytest
+3 | | from smartfeedback.errors import ModelError, ValidationError
+4 | | from smartfeedback.validation import MAX_CHARS, validate_feedback
+  | |_________________________________________________________________^
+help: Organize imports
+  |
+2 | import pytest
+3 +
+4 | from smartfeedback.errors import ModelError, ValidationError
+  |
+
+Found 11 errors.
+[*] 11 fixable with `--fix`.

@@ -7,6 +7,11 @@ from .service import CATEGORIES
 SENTIMENT_MODEL = "lxyuan/distilbert-base-multilingual-cased-sentiments-student"
 CATEGORY_MODEL = "MoritzLaurer/deberta-v3-xsmall-zeroshot-v1.1-all-33"
 SUMMARY_MODEL = "Falconsai/text_summarization"
+REVISIONS = {
+    SENTIMENT_MODEL: "cf991100d706c13c0a080c097134c05b7f436c45",
+    CATEGORY_MODEL: "262ae02f29173eec1c250f90804dc7edc677dcff",
+    SUMMARY_MODEL: "6e505f907968c4a9360773ff57885cdc6dca4bfd",
+}
 HYPOTHESIS = "This feedback is about {}."
 MAX_TOKENS = 512
 
@@ -31,7 +36,7 @@ class HuggingFaceModels:
                     from transformers import pipeline
                     factory = pipeline
                 self._pipelines[task] = factory(
-                    task, model=model, device=-1, trust_remote_code=False,
+                    task, model=model, revision=REVISIONS[model], device=-1, trust_remote_code=False,
                     model_kwargs={"use_safetensors": True},
                 )
             return self._pipelines[task]
