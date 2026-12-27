@@ -129,3 +129,5 @@ docs/                   Test evidence and AI assistance log
 This prototype was developed with AI assistance, including the initial commits.
 
 For details, see [`docs/AI-ASSISTANCE-LOG.md`](docs/AI-ASSISTANCE-LOG.md).
+
+Live demo: https://huggingface.co/spaces/MinhaNawaz/SmartFeedback-AI
