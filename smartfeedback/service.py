@@ -48,6 +48,10 @@ def checked_scores(
 
     For single-label models the scores must sum approximately to one.
     Invalid, incomplete or non-finite output is a controlled ModelError.
+
+    Preconditions: expected is a non-empty tuple of unique labels.
+    Postconditions: every expected label has a score in [0, 1], the sum is
+    within 0.02 of 1 and results are sorted; otherwise ModelError is raised.
     """
     if not isinstance(scores, Mapping) or set(scores) != set(expected):
         raise ModelError("The AI returned unexpected result labels. Please try again.")
@@ -72,6 +76,12 @@ class FeedbackAnalyzer:
         self._detector = detector
 
     def _checked_summary(self, text: str) -> str:
+        """Summarize text and check the model output.
+
+        Preconditions: text is validated, non-empty feedback text.
+        Postconditions: returns a non-empty, stripped summary; an empty or
+        non-text model result raises ModelError.
+        """
         result = self._models.summarize(text)
         if not isinstance(result, str) or not result.strip():
             raise ModelError("The AI returned an empty summary. Please try again.")
@@ -82,6 +92,11 @@ class FeedbackAnalyzer:
 
         No partial result is returned following failure. No feedback is stored.
         'Mixed' is a sentence-based heuristic, not a direct model label.
+
+        Preconditions: raw may be any object; a result is produced only if
+        it passes validate_feedback and the model token limit.
+        Postconditions: returns an AnalysisResult with a known sentiment and
+        category and a non-empty summary, or raises FeedbackError.
         """
         text = validate_feedback(raw, self._detector)
         stage = "sentiment"
